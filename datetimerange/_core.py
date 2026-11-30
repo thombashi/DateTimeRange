@@ -338,7 +338,12 @@ class DateTimeRange:
         if self.end_datetime is None:
             raise TypeError("Must set end_datetime")
 
-        return self.end_datetime - self.start_datetime
+        if self.start_datetime.tzinfo is None or self.end_datetime.tzinfo is None:
+            return self.end_datetime - self.start_datetime
+
+        return self.end_datetime.astimezone(datetime.timezone.utc) - self.start_datetime.astimezone(
+            datetime.timezone.utc
+        )
 
     def is_set(self) -> bool:
         """
